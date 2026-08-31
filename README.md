@@ -36,7 +36,7 @@ the one described in Kastam in terms of the mapping of inputs to outputs.
 ## Premise
 
 Programming is essentially you telling the computer what to do. When figuring
-out how to talk to the machine, it's easier to start by talking to a human
+out how to talk to the machine, it's often easier to start by talking to a human
 instead.
 
 Imagine that instead of having a machine execute your program, you have a very
@@ -48,10 +48,10 @@ them to do, leaving no room for misinterpretation?
 
 This is what highly-detailed technical specifications are in a nutshell.
 
-Fun fact: this is what computers were orignally; a dedicated role someone in the
-office would take on. Modern computers used to be called electronic computers to
-differentiate them from the original human computers that used to fill our
-offices.
+Fun fact: this is what computers were originally; a dedicated role someone in
+the office would take on. Modern computers used to be called electronic
+computers to differentiate them from the original human computers that used to
+fill our offices.
 
 ![Female computer looking through a microscope, writing down her observations, and doing some computations manually with the help of an old-fashioned calculator](https://upload.wikimedia.org/wikipedia/commons/f/f5/X-4_with_Female_Computer_%289467782468%29.jpg)
 
@@ -65,12 +65,12 @@ program. You don't even need to think about structuring the program optimally
 as you're just focusing on the input to output mapping that will (and must)
 remain the same after optimisations are done anyway.
 
-Technically, you can do this with code too in multiple programming languages by
+Technically, you can do this in multiple preexisting programming languages by
 writing interfaces that enforce a contract. However, most languages feel lacking
 in this area and there's a lot of cruft that you have to deal with.
 
 Writing in plain-English is troublesome too as English isn't as precise as
 actual code in terms of describing computer programs.
 
-We are hoping to fix this by designing Kastam to be the perfect language for
+We are hoping to fix this by designing Kastam to be the language made solely for
 writing specifications.
