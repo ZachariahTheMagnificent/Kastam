@@ -8,7 +8,8 @@ clunkiness you often encounter when describing something technical in English.
 Code is often written plainly then rewritten more optimally. You start by
 straightforwardly mapping the program's inputs to its outputs. Then you optimise
 it, removing intermediate results, folding multiple computations into a single
-complex one, and using obscuse algorithms that are more memory efficient.
+complex one, and using obscuse algorithms that are more memory efficient. The
+rewritten version runs faster, but becomes less readable as a result.
 
 Between the two versions, the how, as in how it is able to compute the output
 from the input, is different. However, the what, as in what inputs are mapped to
