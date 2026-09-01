@@ -1,39 +1,67 @@
 # Kastam
 
-Kastam is an English-like declarative programming language designed for writing
-technical specifications as actual code. Kastam is made to be as readable as
-English as possible while also being more precise, removing a lot of the
-clunkiness you often encounter when describing something technical in English.
+Kastam is an English-like declarative programming language specifically designed
+for writing highly-detailed technical specifications as actual code. Kastam is
+made to be as readable as English as possible while also being more precise. As
+an actual programming language with well-defined semantics, Kastam removes a lot
+of the inaccuracy and clunkiness you often encounter when writing technical
+specifications in English.
 
-Code is often written plainly then rewritten more optimally. You start by
-straightforwardly mapping the program's inputs to its outputs. Then you optimise
-it, removing intermediate results, folding multiple computations into a single
-complex one, and using obscuse algorithms that are more memory efficient. The
-rewritten version runs faster, but becomes less readable as a result.
+The reasons to use Kastam are the same reasons why you want to write a technical
+specification:
+
+1. You want to describe what a program does.
+2. You don't want to think about optimisations yet.
+3. You want to give programmers a lot of flexibility when implementing certain
+   details while strictly enforcing every other detail. Example:
+   - You're porting a game to different platforms.
+   - You want to have an entirely different set of code for each platform.
+   - Each set is specifically optimised for its assigned platform.
+   - You still want the gameplay mechanics to mathematically be the exact same
+     across all platforms regardless of how they're optimised.
+
+Kastam simply makes it easier to write such a spec.
+
+## Premise
+
+### Optimisations are the enemy of Readability
+
+Code is often written plainly then rewritten optimally. You start by plainly
+mapping the program's inputs to its outputs. Then you optimise it, removing
+intermediate results, folding multiple computations into a single complex one,
+and using arcane algorithms that are more memory efficient. Though the rewritten
+version runs faster, it is less readable than the original.
+
+Compilers can do some of those optimisations for you but they can't do
+everything.
 
 Between the two versions, the how, as in how it computes the output from the
 input, is different. However, the what, as in what inputs are mapped to what
-outputs, remain the same. They must remain the same in order for the later
-version to be considered the optimal version of the same program. Otherwise, the
-optimal version is simply wrong as it disobeys the original spec.
+outputs, remain the same. They *must* remain the same in order for them to be
+considered as different versions of the same program. Otherwise, they're just
+outright different programs trying to do different things.
 
-It'd be like writing a naive sorting algorithm then making an optimal version
-that only partially sorts the list. It doesn't matter how fast it is if it
-doesn't do its job properly.
+It's like writing a program that outputs squares then writing an "optimal"
+version that outputs rectangles instead. You're not optimising the program,
+you're just writing an entirely different program instead!
 
-Kastam is focused entirely on describing the what, giving you tools to write
-plain "naive" code that's easy to understand while leaving the how to a
-different language more suited for it like C++.
+Whenever a compiler optimises a program and breaks its input-to-output mapping, 
+the compiler developers are going to receive a lot of angry emails from their
+customers.
 
-In that sense, it is similar to Python except it takes this premise to its
-absolute extreme, forgoing the question of how entirely for the sake of writing
-code that is as close to a plain-English technical specification as possible.
+Kastam is focused entirely on describing the what, the plain mapping of inputs
+to outputs. It allows you to write plain "naive" code that's easy to understand
+while leaving the how, the optimised list of steps needed to compute that
+mapping efficiently, to a different language more suited for it like C++.
 
-Kastam is intended to be used to automatically generate unit tests for various
-languages, allowing you to ensure that the final optimal program is the same as
-the one described in Kastam in terms of the mapping of inputs to outputs.
+In that sense, it is similar to Python in that mathematicians will love it
+since, unlike other languages, it doesn't demand you write the specific
+computation steps that are irrelevant when specifying pure mathematical logic.
+Kastam however it takes this premise to its absolute extreme, forgoing the
+ability to specify the computation steps at all so you can focus entirely on the
+mapping of inputs to outputs.
 
-## Premise
+### Why you should always start by writing a specification
 
 Programming is essentially you telling the computer what to do. When figuring
 out how to talk to the machine, it's often easier to start by talking to a human
