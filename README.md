@@ -11,9 +11,9 @@ it, removing intermediate results, folding multiple computations into a single
 complex one, and using obscuse algorithms that are more memory efficient. The
 rewritten version runs faster, but becomes less readable as a result.
 
-Between the two versions, the how, as in how it is able to compute the output
-from the input, is different. However, the what, as in what inputs are mapped to
-what outputs, remain the same. They must remain the same in order for the later
+Between the two versions, the how, as in how it computes the output from the
+input, is different. However, the what, as in what inputs are mapped to what
+outputs, remain the same. They must remain the same in order for the later
 version to be considered the optimal version of the same program. Otherwise, the
 optimal version is simply wrong as it disobeys the original spec.
 
@@ -48,10 +48,10 @@ them to do, leaving no room for misinterpretation?
 
 This is what highly-detailed technical specifications are in a nutshell.
 
-Fun fact: this is what computers were originally; a dedicated role someone in
-the office would take on. Modern computers used to be called electronic
-computers to differentiate them from the original human computers that used to
-fill our offices.
+Fun fact: this is what computers were originally; a dedicated role people in the
+office would take on. Modern computers used to be called electronic computers to
+differentiate them from the original human computers that used to fill our
+offices.
 
 ![Female computer looking through a microscope, writing down her observations, and doing some computations manually with the help of an old-fashioned calculator](https://upload.wikimedia.org/wikipedia/commons/f/f5/X-4_with_Female_Computer_%289467782468%29.jpg)
 
