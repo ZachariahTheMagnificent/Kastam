@@ -54,12 +54,12 @@ to outputs. It allows you to write plain "naive" code that's easy to understand
 while leaving the how, the optimised list of steps needed to compute that
 mapping efficiently, to a different language more suited for it like C++.
 
-In that sense, it is similar to Python in that mathematicians will love it
-since, unlike other languages, it doesn't demand you write the specific
-computation steps that are irrelevant when specifying pure mathematical logic.
-Kastam however it takes this premise to its absolute extreme, forgoing the
-ability to specify the computation steps at all so you can focus entirely on the
-mapping of inputs to outputs.
+In that sense, it is similar to Python in that mathematicians love Python since,
+unlike other languages, it lets you skip writing certain computation steps that
+are irrelevant when specifying pure mathematical logic. Kastam takes this
+premise to its absolute extreme, forgoing the ability to write these irrelevant
+computation steps entirely, simplifying the language's syntax so you can
+completely focus on describing pure logic of the program.
 
 ### Why you should always start by writing a specification
 
