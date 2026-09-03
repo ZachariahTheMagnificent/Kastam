@@ -214,20 +214,20 @@ that implementation any further.
 Being a language that can do nothing more but make declarations and describing
 objects mathematically streamlines the code into just being a bunch of math
 equations with different names describing specific objects. You do not need to
-worry about memory management, you do not need to specify the control flow, and
-you most certainly do not need to figure out how to do I/O properly.
+specify how the code manages memory, you do not need to specify the control
+flow, and you most certainly do not need to figure out how to do I/O properly.
 
 You may use Kastam to describe things like how control flow or memory management
 should work in compliant implementations but the *descriptions themselves*
-aren't expected to manage these things.
+aren't expected to do these things.
 
-This solves the issue of doing things like writing unit tests for C/C++ code in
-C/C++. You can write unit tests in C/C++ to test if your C/C++ code has memory
-leaks in them but if the unit tests *themselves* have memory leaks, you're in
-for a bad time. You'll have an easier time writing the unit tests in Python
-which a lot of C/C++ projects do. Even then, Python still expects you to manage
-some of the control flow and I/O increasing the possibility for your unit tests
-to be buggy themselves.
+This solves the issue of doing things like writing unit tests for C/C++ programs
+in C/C++. You can write unit tests in C/C++ to test if your C/C++ code has
+memory leaks in them but if the unit tests *themselves* have memory leaks,
+you're in for a bad time. You'll have an easier time writing the unit tests in
+Python which a lot of C/C++ projects do. Even then, Python still expects you to
+manage some of the control flow and I/O increasing the possibility for your unit
+tests to be buggy themselves.
 
 Kastam lets you not worry about that. Just describe your objects mathematically
 and the Kastam generators will do the rest. You may even find that the code is
