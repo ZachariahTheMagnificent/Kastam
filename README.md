@@ -34,7 +34,7 @@ automatically generate unit tests that ensure that implementations match the
 spec perfectly.
 
 In other words, Kastam lets you write unit tests as a technical specification
-that is just as readable as English.
+that is just as readable as plain-English.
 
 ## Premise
 
@@ -61,7 +61,7 @@ you're writing an entirely different one!
 Whenever a compiler optimises a program and accidentally causes it to produce
 different results, the compiler developers are going to receive a lot of angry
 emails from their customers. The ultimate rule to optimisation is this: **Never
-change the final result!**
+change the produced results!**
 
 Kastam is focused entirely on describing the what: the intended results the
 program should produce. It allows you to write plain naive code that's easy to
@@ -143,3 +143,55 @@ actual code in terms of describing computer programs.
 
 Kastam is designed to fix this issue by being a language made solely for writing
 technical specifications you can generate unit tests from.
+
+### Break complex concepts down and give each component a name
+
+Kastam is a declarative programming language. That means that it is focused on
+giving everything a name. Many languages let you name things but declarative
+programming languages let you name *absolutely everything*.
+
+Imagine giving an if statement a name. You can then refer to it with that name
+and reuse it in different parts of your code. Now imagine giving the if
+statement *within* that if statement a name. You can then swap that if statement
+with other if statements to create new if statements. That's the level of naming
+things that declarative languages give you.
+
+This ability is so useful that most programming languages have become more
+declarative over time like JavaScript with the addition of lambdas. Because
+these languages weren't designed to be declarative from the start, their syntax
+can be more limited compared to an actual declarative language.
+
+In Kastam, it's all about naming things or rather "declaring" objects. Kastam
+code is filled with statements where each statement "declares" an object with a
+name and describes what they are mathematically. Kastam statements do not
+execute actions inherently. They do not print to the console nor read from the
+network. They only exist to declare objects with names and give a mathematical
+description of them.
+
+A generator can read those descriptions and generate unit tests that execute the
+actions needed to test the conformance of your implementations. Generators can
+also generate code that implementations can use if you just want a naive
+implementation of the objects Kastam describes and you don't need to optimise
+that implementation any further.
+
+Being a language that can do nothing more but make declarations and describing
+objects mathematically streamlines the code into just being a bunch of math
+equations with different names describing specific objects. You do not need to
+worry about memory management, you do not need to specify the control flow, and
+you most certainly do not need to figure out how to do I/O properly.
+
+You may use Kastam to describe things like how control flow or memory management
+should work in compliant implementations but the *descriptions themselves*
+aren't expected to manage these things.
+
+This solves the issue of doing things like writing unit tests for C/C++ code in
+C/C++. You can write unit tests in C/C++ to test if your C/C++ code has memory
+leaks in them but if the unit tests *themselves* have memory leaks, you're in
+for a bad time. You'll have an easier time writing the unit tests in Python but
+even Python expects you to manage some of the control flow and I/O making it
+possible for your unit tests to be buggy themselves.
+
+Kastam lets you not worry about that. Just describe your objects mathematically
+and the Kastam generators will do the rest. Not to mention that the code will be
+far more readable too to the point that you don't need a plain-English technical
+specification and can just write the technical spec in Kastam directly.
