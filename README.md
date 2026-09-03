@@ -222,7 +222,7 @@ should work in compliant implementations but the *descriptions themselves*
 aren't expected to do these things.
 
 This solves the issue of doing things like writing unit tests for C/C++ programs
-in C/C++. You can write unit tests in C/C++ to test if your C/C++ code has
+in C/C++. You can write unit tests in C/C++ to test if your C/C++ program has
 memory leaks in them but if the unit tests *themselves* have memory leaks,
 you're in for a bad time. You'll have an easier time writing the unit tests in
 Python which a lot of C/C++ projects do. Even then, Python still expects you to
