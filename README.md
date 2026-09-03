@@ -7,20 +7,24 @@ actual programming language with well-defined semantics, Kastam reduces a lot of
 the clunkiness and misunderstandings you can have when writing technical
 specifications in English.
 
-The reasons to use Kastam are the same reasons why you want to write a technical
-specification:
+The reasons to use Kastam are the same reasons why you want to write a
+highly-detailed technical specification:
 
 1. You want to write an overview of what the program does.
-2. You want to leave room for multiple possible implementations while also
+2. Mathematically defining what results the program should produce can help you
+   figure out how you can implement it (e.g. when figuring out how to implement
+   a chess program that computes how to get checkmate, you can start by first
+   defining what "checkmate" means mathematically).
+3. Having a clear definition of what results the program is intended to produce
+   can help inform you on how you can implement it optimally.
+4. You want to leave room for multiple possible implementations while also
    limiting the range of valid results they're allowed to produce (e.g. allowing
    an implementation to use a less accurate computation for distance so long as
    the results remain within a +/-0.01m margin of error)
-3. You want to give people flexibility in interpreting what certain actions mean
+5. You want to give people flexibility in interpreting what certain actions mean
    (e.g. displaying a notification can mean different things on different
    platforms).
-4. You want to start with a simple basic setup first that can inform you on how
-   to build the more complex optimised implementation.
-5. You want to enforce constraints on what results compliant implementations can
+6. You want to enforce constraints on what results compliant implementations can
    produce but otherwise give them complete freedom in optimising the code.
    Example:
    - You're porting a game to different platforms.
@@ -37,6 +41,37 @@ In other words, Kastam lets you write unit tests as a technical specification
 that is just as readable as plain-English.
 
 ## Premise
+
+### What a program is vs How a program works
+
+When defining a program, there are two questions: what and how. The what defines
+what is the intended result of the program. The how is how the program can
+produce that result.
+
+It can be confusing when what and how have the same answer. For example, a
+dollar amount's cent value is defined as the dollar amount multiplied by 100.
+How a program can produce that result is... by multiplying the dollar amount by
+100...
+
+What you eventually find is that this case is merely the exception and in the
+larger world of programs, the question of what is a whole lot easier to answer
+than the question of how.
+
+What is a sorted list? It is a list where for each element, if there is another
+element after it, it has to be smaller or equal to that element. For full
+clarity, empty lists and lists with only one element are considered sorted.
+
+How do you shuffle a list's elements around to get a sorted list? It's
+complicated. There's multiple ways to do it and they all have their tradeoffs.
+
+You're going to encounter a lot of situations where it's far easier to answer
+the question of what than it is to figure out the answer to how. Oftentimes,
+when figuring out how, you should start by clearly outlining what results you
+intend to produce.
+
+This is what technical specifications are for. With Kastam, you can write
+technical specifications that are clearer than the plain-English version while
+remaining just as readable.
 
 ### Optimisations are the enemy of Readability
 
@@ -61,7 +96,7 @@ you're writing an entirely different one!
 Whenever a compiler optimises a program and accidentally causes it to produce
 different results, the compiler developers are going to receive a lot of angry
 emails from their customers. The ultimate rule to optimisation is this: **Never
-change the produced results!**
+change the program's results!**
 
 Kastam is focused entirely on describing the what: the intended results the
 program should produce. It allows you to write plain naive code that's easy to
@@ -143,6 +178,8 @@ actual code in terms of describing computer programs.
 
 Kastam is designed to fix this issue by being a language made solely for writing
 technical specifications you can generate unit tests from.
+
+## Design of the language
 
 ### Break complex concepts down and give each component a name
 
