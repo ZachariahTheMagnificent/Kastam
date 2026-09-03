@@ -187,11 +187,12 @@ aren't expected to manage these things.
 This solves the issue of doing things like writing unit tests for C/C++ code in
 C/C++. You can write unit tests in C/C++ to test if your C/C++ code has memory
 leaks in them but if the unit tests *themselves* have memory leaks, you're in
-for a bad time. You'll have an easier time writing the unit tests in Python but
-even Python expects you to manage some of the control flow and I/O making it
-possible for your unit tests to be buggy themselves.
+for a bad time. You'll have an easier time writing the unit tests in Python
+which a lot of C/C++ projects do. Even then, Python still expects you to manage
+some of the control flow and I/O increasing the possibility for your unit tests
+to be buggy themselves.
 
 Kastam lets you not worry about that. Just describe your objects mathematically
-and the Kastam generators will do the rest. Not to mention that the code will be
-far more readable too to the point that you don't need a plain-English technical
+and the Kastam generators will do the rest. You may even find that the code is
+more readable too to the point that you don't need a plain-English technical
 specification and can just write the technical spec in Kastam directly.
